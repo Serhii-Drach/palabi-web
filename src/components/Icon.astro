@@ -1,0 +1,84 @@
+---
+interface Props {
+  name: 'context' | 'sparkles' | 'repeat' | 'globe' | 'share' | 'clock' | 'shield' | 'arrow-left' | 'arrow-right';
+  size?: number;
+}
+
+const { name, size = 24 } = Astro.props;
+---
+
+<svg
+  class="icon"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    name === 'context' && (
+      <>
+        <path d="M4 5h16v11H9l-5 4z" />
+        <path d="M8 9h8M8 12.5h5" />
+      </>
+    )
+  }
+  {
+    name === 'sparkles' && (
+      <>
+        <path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z" />
+        <path d="M19 15v5M16.5 17.5h5" />
+      </>
+    )
+  }
+  {
+    name === 'repeat' && (
+      <>
+        <path d="M4 12a8 8 0 0 1 14-5.3L20 9" />
+        <path d="M20 4v5h-5" />
+        <path d="M20 12a8 8 0 0 1-14 5.3L4 15" />
+        <path d="M4 20v-5h5" />
+      </>
+    )
+  }
+  {
+    name === 'globe' && (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18" />
+        <path d="M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18" />
+      </>
+    )
+  }
+  {
+    name === 'share' && (
+      <>
+        <path d="M12 15V4" />
+        <path d="M8 8l4-4 4 4" />
+        <path d="M5 12v7h14v-7" />
+      </>
+    )
+  }
+  {
+    name === 'clock' && (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </>
+    )
+  }
+  {
+    name === 'shield' && (
+      <>
+        <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+        <path d="M9 12l2 2 4-4" />
+      </>
+    )
+  }
+  {name === 'arrow-left' && <path d="M15 5l-7 7 7 7" />}
+  {name === 'arrow-right' && <path d="M9 5l7 7-7 7" />}
+</svg>

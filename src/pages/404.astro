@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy, defaultLang, path } from '../i18n';
+
+const t = copy[defaultLang];
+---
+
+<Base lang={defaultLang} title={`${t.notFound.title} · Palabi`} noindex>
+  <article class="doc">
+    <div class="container">
+      <h1>{t.notFound.title}</h1>
+      <p>{t.notFound.text}</p>
+      <p class="actions">
+        <a class="button" href={path(defaultLang)}>{t.notFound.link}</a>
+      </p>
+    </div>
+  </article>
+</Base>

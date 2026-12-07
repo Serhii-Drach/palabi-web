@@ -1,0 +1,24 @@
+---
+import { copy, path, type Lang } from '../i18n';
+import { site } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <p>© {year} {site.name}. {t.footer.rights}</p>
+    <nav>
+      <a href={path(lang, 'privacy')}>{t.nav.privacy}</a>
+      <a href={path(lang, 'terms')}>{t.nav.terms}</a>
+      <a href={path(lang, 'support')}>{t.nav.support}</a>
+      <a href={path(lang, 'delete-data')}>{t.nav.deleteData}</a>
+    </nav>
+  </div>
+</footer>

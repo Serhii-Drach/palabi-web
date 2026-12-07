@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import Phone from '../../components/Phone.astro';
+import Icon from '../../components/Icon.astro';
+import Showcase from '../../components/Showcase.astro';
+import Flashcards from '../../components/Flashcards.astro';
+import Gallery from '../../components/Gallery.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { copy, isLang, langs, path } from '../../i18n';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang;
+if (!isLang(lang)) throw new Error(`Unknown language: ${lang}`);
+const t = copy[lang];
+const featureIcons = ['context', 'sparkles', 'repeat', 'globe'] as const;
+---
+
+<Base lang={lang} anchors>
+  <section class="hero">
+    <div class="blob blob-a" aria-hidden="true"></div>
+    <div class="blob blob-b" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-copy">
+        <h1 class="rise" style="--i:0">{t.hero.title}</h1>
+        <p class="lead rise" style="--i:1">{t.hero.subtitle}</p>
+        <div class="rise" style="--i:2"><StoreButtons lang={lang} /></div>
+      </div>
+      <div class="hero-visual rise" style="--i:2">
+        <Phone lang={lang} names={['home', 'quiz', 'answer', 'progress']} eager carousel class="hero-phone" />
+        <span class="chip chip-a">
+          <Icon name="share" size={18} />
+          {t.hero.chips[0]}
+        </span>
+        <span class="chip chip-b">
+          <Icon name="clock" size={18} />
+          {t.hero.chips[1]}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <Showcase lang={lang} />
+
+  <section class="section" id="features">
+    <div class="container">
+      <h2 data-reveal>{t.features.title}</h2>
+      <div class="grid four">
+        {
+          t.features.items.map((feature, index) => (
+            <article class="tile feature" data-reveal style={`--i:${index}`}>
+              <span class="feature-icon"><Icon name={featureIcons[index]} size={26} /></span>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Flashcards lang={lang} />
+
+  <Gallery lang={lang} />
+
+  <section class="band">
+    <div class="container">
+      <div class="tile privacy-tile" data-reveal>
+        <span class="feature-icon"><Icon name="shield" size={28} /></span>
+        <h2>{t.privacy.title}</h2>
+        <p>{t.privacy.text}</p>
+        <a href={path(lang, 'privacy')}>{t.privacy.link}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="tile cta" data-reveal>
+        <h2>{t.cta.title}</h2>
+        <p>{t.cta.text}</p>
+        <StoreButtons lang={lang} inverse />
+      </div>
+    </div>
+  </section>
+</Base>

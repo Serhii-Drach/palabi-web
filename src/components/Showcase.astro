@@ -1,0 +1,42 @@
+---
+import Phone from './Phone.astro';
+import { copy, type Lang, type ScreenName } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const screens: ScreenName[] = ['capture', 'word', 'answer'];
+---
+
+<section class="section" id="how">
+  <div class="container">
+    <h2 data-reveal>{t.steps.title}</h2>
+    <div class="showcase" data-showcase>
+      <ol class="steps">
+        {
+          t.steps.items.map((step, index) => (
+            <li data-reveal style={`--i:${index}`}>
+              <button
+                type="button"
+                class="step"
+                data-step={index}
+                aria-current={index === 0 ? 'true' : undefined}
+              >
+                <span class="step-number">{index + 1}</span>
+                <span class="step-copy">
+                  <strong>{step.title}</strong>
+                  <span>{step.text}</span>
+                </span>
+                <span class="step-bar" aria-hidden="true"><i></i></span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+      <Phone lang={lang} names={screens} class="showcase-phone" />
+    </div>
+  </div>
+</section>

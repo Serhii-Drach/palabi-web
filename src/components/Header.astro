@@ -1,0 +1,46 @@
+---
+import { copy, langs, languageNames, path, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page?: string;
+  anchors?: boolean;
+}
+
+const { lang, page = '', anchors = false } = Astro.props;
+const t = copy[lang];
+---
+
+<header class="header">
+  <div class="container">
+    <a class="brand" href={path(lang)}>
+      <img src="/logo.png" alt="" width="34" height="34" />
+      Palabi
+    </a>
+    {
+      anchors && (
+        <nav class="anchors" aria-label={t.nav.home}>
+          <a href="#how">{t.nav.how}</a>
+          <a href="#try">{t.nav.tryIt}</a>
+          <a href="#screens">{t.nav.screens}</a>
+        </nav>
+      )
+    }
+    <nav class="langs" aria-label={t.nav.language}>
+      {
+        langs.map((l) => (
+          <a
+            href={path(l, page)}
+            hreflang={l}
+            lang={l}
+            aria-label={languageNames[l]}
+            aria-current={l === lang ? 'true' : undefined}
+          >
+            <span class="full">{languageNames[l]}</span>
+            <span class="code" aria-hidden="true">{l.toUpperCase()}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,46 @@
+---
+import Phone from './Phone.astro';
+import Icon from './Icon.astro';
+import { copy, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang].gallery;
+---
+
+<section class="section gallery-section" id="screens">
+  <div class="container">
+    <div class="gallery-head" data-reveal>
+      <div>
+        <h2>{t.title}</h2>
+        <p>{t.text}</p>
+      </div>
+      <div class="gallery-nav">
+        <button type="button" class="round" data-prev aria-label={t.prev}>
+          <Icon name="arrow-left" size={20} />
+        </button>
+        <button type="button" class="round" data-next aria-label={t.next}>
+          <Icon name="arrow-right" size={20} />
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="gallery" data-gallery>
+    <div class="track" tabindex="0" role="region" aria-label={t.title}>
+      {
+        t.items.map((item, index) => (
+          <figure class="g-item" data-reveal style={`--i:${index}`}>
+            <Phone lang={lang} names={[item.screen]} />
+            <figcaption>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

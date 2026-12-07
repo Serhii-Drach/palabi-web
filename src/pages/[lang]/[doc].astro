@@ -1,0 +1,43 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { copy, isLang, langs, path } from '../../i18n';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    ['privacy', 'terms'].map((doc) => ({ params: { lang, doc } })),
+  );
+}
+
+const { lang, doc } = Astro.params;
+if (!isLang(lang) || (doc !== 'privacy' && doc !== 'terms')) {
+  throw new Error(`Unknown legal page: ${lang}/${doc}`);
+}
+const t = copy[lang];
+const title = doc === 'privacy' ? t.legal.privacyTitle : t.legal.termsTitle;
+const entry = await getEntry('legal', `${lang}/${doc}`);
+const published = entry && !entry.data.draft;
+const rendered = published ? await render(entry) : undefined;
+const Content = rendered?.Content;
+---
+
+<Base lang={lang} page={doc} title={`${title} · Palabi`} noindex={!published}>
+  <article class="doc">
+    <div class="container">
+      <h1>{entry?.data.title ?? title}</h1>
+      {
+        Content ? (
+          <Content />
+        ) : (
+          <div class="notice">
+            <h2>{t.legal.draftTitle}</h2>
+            <p>{t.legal.draftText}</p>
+            <p class="actions">
+              <a class="button" href={path(lang, 'support')}>{t.nav.support}</a>
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </article>
+</Base>

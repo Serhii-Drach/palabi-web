@@ -1,0 +1,63 @@
+---
+import { copy, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang].tryIt;
+const first = t.cards[0];
+const labels = { done: t.done, counter: t.counter };
+---
+
+<section class="section" id="try">
+  <div class="container try">
+    <div class="try-copy" data-reveal>
+      <h2>{t.title}</h2>
+      <p>{t.text}</p>
+    </div>
+    <div
+      class="flash"
+      data-flash
+      data-cards={JSON.stringify(t.cards)}
+      data-labels={JSON.stringify(labels)}
+      data-reveal
+    >
+      <div class="flash-head">
+        <span class="flash-count" data-count aria-live="polite">
+          {t.counter.replace('{n}', '1').replace('{total}', String(t.cards.length))}
+        </span>
+        <span class="flash-dots" aria-hidden="true">
+          {t.cards.map(() => <i />)}
+        </span>
+      </div>
+      <div class="flash-stage" data-stage>
+        <button type="button" class="flash-card" data-card aria-expanded="false">
+          <span class="flash-face flash-front">
+            <span class="flash-word" data-word>{first.word}</span>
+            <span class="flash-ipa" data-ipa>{first.ipa}</span>
+            <span class="flash-tap">{t.tap}</span>
+          </span>
+          <span class="flash-face flash-back">
+            <span class="flash-word flash-word-small" data-word-back>{first.word}</span>
+            <span class="flash-translation" data-translation>{first.translation}</span>
+            <span class="flash-example">
+              <span data-example>{first.example}</span>
+              <em data-example-translation>{first.exampleTranslation}</em>
+            </span>
+          </span>
+        </button>
+        <div class="flash-done" data-done hidden>
+          <strong>{t.done}</strong>
+          <p>{t.doneText}</p>
+          <button type="button" class="button" data-restart>{t.restart}</button>
+        </div>
+      </div>
+      <div class="flash-rate" data-rate>
+        <button type="button" class="rate-again" data-again disabled>{t.again}</button>
+        <button type="button" class="rate-good" data-good disabled>{t.good}</button>
+      </div>
+    </div>
+  </div>
+</section>

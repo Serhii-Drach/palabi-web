@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { copy, isLang, langs, path } from '../../i18n';
+import { site } from '../../site';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang;
+if (!isLang(lang)) throw new Error(`Unknown language: ${lang}`);
+const t = copy[lang];
+---
+
+<Base lang={lang} page="support" title={`${t.support.title} · Palabi`}>
+  <article class="doc">
+    <div class="container">
+      <h1>{t.support.title}</h1>
+      <p>{t.support.intro}</p>
+      <p>{t.support.supportId}</p>
+      <p>
+        {
+          site.contactEmail ? (
+            <>
+              {t.support.email} <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </>
+          ) : (
+            t.support.noEmail
+          )
+        }
+      </p>
+      <p class="actions">
+        <a href={path(lang, 'delete-data')}>{t.nav.deleteData}</a>
+      </p>
+    </div>
+  </article>
+</Base>

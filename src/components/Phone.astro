@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import { screen } from '../screens';
+import { copy, type Lang, type ScreenName } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  names: ScreenName[];
+  eager?: boolean;
+  carousel?: boolean;
+  class?: string;
+}
+
+const { lang, names, eager = false, carousel = false } = Astro.props;
+const alt = copy[lang].screens;
+---
+
+<div class:list={['phone', Astro.props.class]} data-tilt data-carousel={carousel ? '' : undefined}>
+  <div class="phone-body">
+    <div class="phone-screen">
+      {
+        names.map((name, index) => (
+          <Image
+            class="shot"
+            src={screen(lang, name)}
+            alt={alt[name]}
+            widths={[300, 450, 600]}
+            sizes="(max-width: 600px) 72vw, 300px"
+            format="webp"
+            quality={85}
+            loading={eager && index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            data-active={index === 0 ? 'true' : undefined}
+          />
+        ))
+      }
+    </div>
+  </div>
+  {
+    carousel && names.length > 1 && (
+      <div class="dots">
+        {names.map((name, index) => (
+          <button
+            type="button"
+            class="dot"
+            data-dot={index}
+            aria-label={alt[name]}
+            aria-current={index === 0 ? 'true' : undefined}
+          />
+        ))}
+      </div>
+    )
+  }
+</div>

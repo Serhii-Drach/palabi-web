@@ -1,0 +1,34 @@
+---
+import { copy, type Lang } from '../i18n';
+import { site } from '../site';
+
+interface Props {
+  lang: Lang;
+  inverse?: boolean;
+}
+
+const { lang, inverse = false } = Astro.props;
+const t = copy[lang].stores;
+const stores = [
+  { name: t.appStore, href: site.stores.ios },
+  { name: t.googlePlay, href: site.stores.android },
+];
+---
+
+<div class:list={['stores', { inverse }]}>
+  {
+    stores.map((store) =>
+      store.href ? (
+        <a class="store" href={store.href} rel="noopener">
+          <small>{t.availableOn}</small>
+          <strong>{store.name}</strong>
+        </a>
+      ) : (
+        <span class="store" aria-disabled="true">
+          <small>{t.soon}</small>
+          <strong>{store.name}</strong>
+        </span>
+      ),
+    )
+  }
+</div>

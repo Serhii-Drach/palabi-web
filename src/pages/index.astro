@@ -1,0 +1,32 @@
+---
+import { langs, path } from '../i18n';
+
+const links = langs.map((lang) => path(lang));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Palabi</title>
+    <meta http-equiv="refresh" content="3; url=/en/" />
+    <link rel="canonical" href="https://palabi.app/en/" />
+    <script is:inline>
+      var supported = ['uk', 'en', 'es'];
+      var preferred = (navigator.languages || [navigator.language || 'en'])
+        .map(function (code) {
+          return String(code).slice(0, 2).toLowerCase();
+        })
+        .filter(function (code) {
+          return supported.indexOf(code) !== -1;
+        })[0];
+      location.replace('/' + (preferred || 'en') + '/');
+    </script>
+  </head>
+  <body>
+    <p>
+      {links.map((href) => <a href={href}>{href}</a>)}
+    </p>
+  </body>
+</html>
