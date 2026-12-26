@@ -208,7 +208,7 @@ const en: Copy = {
       'Choose “Delete all data”.',
       'Confirm. Your words and progress are erased on your phone, and the record of your device is erased on our server.',
     ],
-    note: 'If a promo code gave you Premium, that Premium is lost with the data. If you can no longer open the app, write to support with your support ID.',
+    note: 'If a promo code gave you Premium, that Premium is lost with the data. A store subscription is not: it belongs to your App Store or Google Play account, and “Restore purchases” brings it back. To delete the purchase records our subscription service (RevenueCat) keeps, or if you can no longer open the app, write to support with your support ID.',
     other: 'Questions about your data',
   },
   notFound: {
@@ -358,7 +358,7 @@ const uk: Copy = {
       'Виберіть «Видалити всі дані».',
       'Підтвердіть. Слова й прогрес зітруться на телефоні, а запис про ваш пристрій, на нашому сервері.',
     ],
-    note: 'Якщо Premium було отримано за промокодом, він пропаде разом із даними. Якщо застосунок уже не відкривається, напишіть у підтримку з ID для підтримки.',
+    note: 'Якщо Premium було отримано за промокодом, він пропаде разом із даними. Підписка з магазину — ні: вона належить вашому обліковому запису App Store чи Google Play, і «Відновити покупки» повертає її. Щоб видалити записи покупок, які зберігає наш сервіс підписок (RevenueCat), або якщо застосунок уже не відкривається, напишіть у підтримку з ID для підтримки.',
     other: 'Питання щодо ваших даних',
   },
   notFound: {
@@ -508,7 +508,7 @@ const es: Copy = {
       'Elige «Eliminar todos los datos».',
       'Confirma. Tus palabras y tu progreso se borran en tu móvil, y el registro de tu dispositivo se borra en nuestro servidor.',
     ],
-    note: 'Si obtuviste Premium con un código promocional, lo pierdes junto con los datos. Si ya no puedes abrir la app, escribe a soporte con tu ID de soporte.',
+    note: 'Si obtuviste Premium con un código promocional, lo pierdes junto con los datos. Una suscripción de la tienda no: pertenece a tu cuenta de la App Store o de Google Play, y «Restaurar compras» la recupera. Para borrar los registros de compra que guarda nuestro servicio de suscripciones (RevenueCat), o si ya no puedes abrir la app, escribe a soporte con tu ID de soporte.',
     other: 'Preguntas sobre tus datos',
   },
   notFound: {
