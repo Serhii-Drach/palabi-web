@@ -165,7 +165,7 @@ const en: Copy = {
       },
       {
         title: 'Your language pair',
-        text: 'English for Ukrainian and Spanish speakers, Spanish for English speakers. The app speaks your language too.',
+        text: 'English for Ukrainian and Spanish speakers, Spanish for English speakers, Italian for all three. The app speaks your language too.',
       },
     ],
   },
@@ -315,7 +315,7 @@ const uk: Copy = {
       },
       {
         title: 'Твоя пара мов',
-        text: 'Англійська для україно- та іспаномовних, іспанська для англомовних. Застосунок розмовляє й твоєю мовою.',
+        text: 'Англійська для україно- та іспаномовних, іспанська для англомовних, італійська для всіх трьох. Застосунок розмовляє й твоєю мовою.',
       },
     ],
   },
@@ -465,7 +465,7 @@ const es: Copy = {
       },
       {
         title: 'Tu par de idiomas',
-        text: 'Inglés para hablantes de ucraniano y de español, español para hablantes de inglés. La app también habla tu idioma.',
+        text: 'Inglés para hablantes de ucraniano y de español, español para hablantes de inglés e italiano para los tres. La app también habla tu idioma.',
       },
     ],
   },
