@@ -12,8 +12,7 @@ const links = langs.map((lang) => path(lang));
     <title>Palabi</title>
     <meta http-equiv="refresh" content="3; url=/en/" />
     <link rel="canonical" href="https://palabi.app/en/" />
-    <script is:inline>
-      var supported = ['uk', 'en', 'es'];
+    <script is:inline define:vars={{ supported: langs }}>
       var preferred = (navigator.languages || [navigator.language || 'en'])
         .map(function (code) {
           return String(code).slice(0, 2).toLowerCase();

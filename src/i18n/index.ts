@@ -1,4 +1,4 @@
-export type Lang = 'uk' | 'en' | 'es';
+export type Lang = 'uk' | 'en' | 'es' | 'it';
 
 export type ScreenName = 'home' | 'quiz' | 'answer' | 'capture' | 'word' | 'vocabulary' | 'progress';
 
@@ -57,13 +57,14 @@ export type Copy = {
   footer: { rights: string };
 };
 
-export const langs: Lang[] = ['uk', 'en', 'es'];
+export const langs: Lang[] = ['uk', 'en', 'es', 'it'];
 export const defaultLang: Lang = 'en';
 
 export const languageNames: Record<Lang, string> = {
   uk: 'Українська',
   en: 'English',
   es: 'Español',
+  it: 'Italiano',
 };
 
 export const isLang = (value: string | undefined): value is Lang =>
@@ -165,7 +166,7 @@ const en: Copy = {
       },
       {
         title: 'Your language pair',
-        text: 'English for Ukrainian and Spanish speakers, Spanish for English speakers, Italian for all three. The app speaks your language too.',
+        text: 'English for Ukrainian, Spanish and Italian speakers, Spanish for English and Italian speakers, Italian for Ukrainian, English and Spanish speakers. The app speaks your language too.',
       },
     ],
   },
@@ -315,7 +316,7 @@ const uk: Copy = {
       },
       {
         title: 'Твоя пара мов',
-        text: 'Англійська для україно- та іспаномовних, іспанська для англомовних, італійська для всіх трьох. Застосунок розмовляє й твоєю мовою.',
+        text: 'Англійська для україно-, іспано- та італомовних, іспанська для англо- та італомовних, італійська для україно-, англо- та іспаномовних. Застосунок розмовляє й твоєю мовою.',
       },
     ],
   },
@@ -465,7 +466,7 @@ const es: Copy = {
       },
       {
         title: 'Tu par de idiomas',
-        text: 'Inglés para hablantes de ucraniano y de español, español para hablantes de inglés e italiano para los tres. La app también habla tu idioma.',
+        text: 'Inglés para hablantes de ucraniano, español e italiano, español para hablantes de inglés e italiano, e italiano para hablantes de ucraniano, inglés y español. La app también habla tu idioma.',
       },
     ],
   },
@@ -519,6 +520,156 @@ const es: Copy = {
   footer: { rights: 'Todos los derechos reservados.' },
 };
 
-export const copy: Record<Lang, Copy> = { uk, en, es };
+const it: Copy = {
+  htmlLang: 'it',
+  meta: {
+    title: 'Palabi: impara le parole che incontri davvero',
+    description:
+      'Salva parole da testi reali, foto e frasi condivise. Palabi ne crea schede e te le ripropone al momento giusto.',
+  },
+  nav: {
+    privacy: 'Informativa sulla privacy',
+    terms: 'Termini di utilizzo',
+    support: 'Assistenza',
+    deleteData: 'Elimina i tuoi dati',
+    home: 'Home',
+    language: 'Lingua',
+    how: 'Come funziona',
+    tryIt: 'Prova',
+    screens: 'Schermate',
+  },
+  hero: {
+    title: 'Impara le parole che incontri davvero',
+    subtitle:
+      'Prendi le parole da testi reali: condividi una frase, fotografa una pagina o incolla un paragrafo. Palabi ne crea schede e ti ripropone ogni parola poco prima che tu la dimentichi.',
+    chips: ['Salvata da un articolo', 'Prossimo ripasso: domani'],
+  },
+  screens: {
+    home: 'La schermata principale di Palabi con i ripassi di oggi e le parole nuove',
+    quiz: 'Un esercizio a scelta multipla per una parola',
+    answer: 'La risposta giusta con i pulsanti di valutazione',
+    capture: 'La scelta delle parole da salvare da un testo condiviso',
+    word: 'La scheda di una parola con traduzioni, una definizione e la tua frase',
+    vocabulary: "L'elenco del vocabolario con lo stato di ogni parola",
+    progress: 'La sezione dei progressi con la serie e il grafico delle attività',
+  },
+  gallery: {
+    title: "Uno sguardo all'interno",
+    text: "Schermate reali dell'app.",
+    prev: 'Precedente',
+    next: 'Successiva',
+    items: [
+      { screen: 'home', title: 'La tua giornata a colpo d’occhio', text: 'Vedi cosa c’è da ripassare e quante parole nuove restano oggi, poi inizia una breve sessione.' },
+      { screen: 'quiz', title: 'Più che semplici schede', text: 'Scegli, scrivi o ricorda: gli esercizi si alternano perché la parola resti davvero.' },
+      { screen: 'vocabulary', title: 'Tutte le parole che hai salvato', text: 'Cerca nel vocabolario, filtra per stato e guarda cosa stai ancora imparando.' },
+      { screen: 'progress', title: 'Progressi che si vedono', text: 'Una serie, un grafico delle attività e le parole per stato ti fanno tornare.' },
+    ],
+  },
+  tryIt: {
+    title: 'Prova una scheda',
+    text: 'Ecco com’è un ripasso. Tocca la scheda, poi di’ com’è andata.',
+    tap: 'Tocca per vedere',
+    again: 'Di nuovo',
+    good: 'Bene',
+    done: 'Tutto ripassato',
+    doneText: 'In Palabi il ripasso successivo arriva proprio prima che tu dimentichi la parola.',
+    restart: 'Gioca ancora',
+    counter: '{n} di {total}',
+    cards: [
+      { word: 'reliable', ipa: '/rɪˈlaɪəbl/', translation: 'affidabile', example: 'The API is reliable.', exampleTranslation: "L'API è affidabile." },
+      { word: 'deadline', ipa: '/ˈdedlaɪn/', translation: 'scadenza, termine', example: 'We missed the deadline.', exampleTranslation: 'Abbiamo mancato la scadenza.' },
+      { word: 'improve', ipa: '/ɪmˈpruːv/', translation: 'migliorare', example: 'I want to improve my English.', exampleTranslation: 'Voglio migliorare il mio inglese.' },
+      { word: 'schedule', ipa: '/ˈskedʒuːl/', translation: 'orario, programma', example: 'Check the schedule first.', exampleTranslation: "Controlla prima l'orario." },
+    ],
+  },
+  steps: {
+    title: 'Come funziona',
+    items: [
+      {
+        title: 'Trova una parola',
+        text: 'Seleziona un testo in qualsiasi app e tocca Condividi, fotografa una pagina o incolla un testo.',
+      },
+      {
+        title: 'Ricevi una scheda',
+        text: 'Una traduzione, una spiegazione e un esempio dalla tua stessa frase, creati per la parola che hai scelto.',
+      },
+      {
+        title: 'Ricordala',
+        text: 'La ripetizione dilazionata ti ripropone la parola poco prima che tu la dimentichi, in brevi sessioni quotidiane.',
+      },
+    ],
+  },
+  features: {
+    title: 'Pensata per la lettura vera',
+    items: [
+      {
+        title: 'Parole dal contesto',
+        text: 'La frase in cui hai trovato la parola resta sulla scheda, così ricordi come si usa, non solo cosa significa.',
+      },
+      {
+        title: 'Schede AI, solo se lo consenti',
+        text: 'Con il tuo permesso una scheda riceve una spiegazione e un esempio dall’AI. Senza, la traduzione avviene sul telefono.',
+      },
+      {
+        title: 'Ripetizione che si adatta',
+        text: 'Lo scheduler FSRS pianifica ogni ripasso in base a come hai risposto, così dedichi tempo solo a ciò che sta sfuggendo.',
+      },
+      {
+        title: 'La tua coppia di lingue',
+        text: 'Inglese per chi parla ucraino, spagnolo e italiano, spagnolo per chi parla inglese e italiano, italiano per chi parla ucraino, inglese e spagnolo. L’app parla anche la tua lingua.',
+      },
+    ],
+  },
+  privacy: {
+    title: 'Nessun account, le tue parole restano con te',
+    text: 'Il tuo vocabolario e i tuoi progressi restano sul telefono. Il nostro server conosce il tuo dispositivo solo tramite un identificatore casuale. Niente pubblicità, niente tracciamento, nessuna vendita di dati.',
+    link: 'Leggi l’informativa sulla privacy',
+  },
+  cta: {
+    title: 'Inizia dal prossimo testo che leggi',
+    text: 'Gratis per iniziare, con un limite giornaliero di parole nuove. Premium toglie i limiti.',
+  },
+  stores: {
+    appStore: 'App Store',
+    googlePlay: 'Google Play',
+    soon: 'Prossimamente',
+    availableOn: 'Scarica su',
+  },
+  legal: {
+    draftTitle: 'Questo documento è in fase di finalizzazione',
+    draftText:
+      'Il testo completo sarà pubblicato qui prima del rilascio dell’app. Le domande sui tuoi dati puoi inviarle alla nostra assistenza.',
+    back: 'Torna alla home',
+    privacyTitle: 'Informativa sulla privacy',
+    termsTitle: 'Termini di utilizzo',
+  },
+  support: {
+    title: 'Assistenza',
+    intro:
+      'Qualcosa non funziona o hai una domanda? Scrivici e aggiungi il tuo ID di assistenza, così possiamo trovare il tuo dispositivo. Non rivela chi sei.',
+    supportId: 'Dove trovare l’ID di assistenza: Menu → Informazioni.',
+    email: 'Scrivi a',
+    noEmail: 'L’indirizzo di contatto apparirà qui a breve.',
+  },
+  deleteData: {
+    title: 'Elimina i tuoi dati',
+    intro: 'Palabi non ha account, quindi i tuoi dati si eliminano direttamente dall’app.',
+    steps: [
+      'Apri Palabi e vai nel Menu.',
+      'Scegli «Elimina tutti i dati».',
+      'Conferma. Le tue parole e i tuoi progressi vengono cancellati dal telefono, e il record del tuo dispositivo viene cancellato dal nostro server.',
+    ],
+    note: 'Se hai ottenuto Premium con un codice promozionale, lo perdi insieme ai dati. Un abbonamento dello store no: appartiene al tuo account App Store o Google Play, e «Ripristina acquisti» lo recupera. Per cancellare i dati di acquisto conservati dal nostro servizio di abbonamenti (RevenueCat), o se non riesci più ad aprire l’app, scrivi all’assistenza con il tuo ID di assistenza.',
+    other: 'Domande sui tuoi dati',
+  },
+  notFound: {
+    title: 'Pagina non trovata',
+    text: 'La pagina che cerchi non esiste.',
+    link: 'Vai alla home',
+  },
+  footer: { rights: 'Tutti i diritti riservati.' },
+};
+
+export const copy: Record<Lang, Copy> = { uk, en, es, it };
 
 export const path = (lang: Lang, page = '') => `/${lang}/${page ? `${page}/` : ''}`;

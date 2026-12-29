@@ -7,9 +7,10 @@ const source = resolve(root, process.env.PALABI_LEGAL_DIR ?? '../palabi-app-star
 const target = join(root, 'src/content/legal');
 
 const documents = { privacy: 'privacy-policy', terms: 'terms' };
-const languages = ['uk', 'en', 'es'];
+const languages = ['uk', 'en', 'es', 'it'];
 const fallbackTitles = {
   es: { privacy: 'Política de privacidad', terms: 'Condiciones de uso' },
+  it: { privacy: 'Informativa sulla privacy', terms: 'Termini di utilizzo' },
 };
 
 const draftFlag = (file) => {

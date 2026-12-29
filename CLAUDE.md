@@ -1,12 +1,12 @@
 # palabi-web
 
-Marketing site and legal pages of Palabi (`https://palabi.app`). Static Astro 5, three languages
-(uk, en, es). The app is `../palabi-app-starter/palabi`, the API is `../palabi-api`.
+Marketing site and legal pages of Palabi (`https://palabi.app`). Static Astro 5, four languages
+(uk, en, es, it; Italian since 2026-12-28). The app is `../palabi-app-starter/palabi`, the API is `../palabi-api`.
 
 ## Rules
 
 - Do not write comments in code, CSS or templates. Explanations go here.
-- Every visible string lives in `src/i18n/index.ts`, in all three languages. `npm run typecheck`
+- Every visible string lives in `src/i18n/index.ts`, in all four languages. `npm run typecheck`
   (`tsc --noEmit`) fails when a language lacks a key of `Copy`; the Astro build does not check
   types. No literals in `.astro` files.
 - Colours, radii and fonts are the app's tokens (`PalabiColors`, `lib/app/CLAUDE.md`, "Theme"):
@@ -25,8 +25,11 @@ Marketing site and legal pages of Palabi (`https://palabi.app`). Static Astro 5,
 ## Layout
 
 - `src/pages/[lang]/` holds the pages of every language: `index`, `support`, `delete-data` and
-  `[doc]` (`privacy`, `terms`). `src/pages/index.astro` redirects `/` by the browser language,
-  `404.astro` is English.
+  `[doc]` (`privacy`, `terms`). `src/pages/index.astro` redirects `/` by the browser language
+  (the list comes from `langs`), `404.astro` is English.
+- A new language goes into `langs` and `copy` (`src/i18n/index.ts`), both locale lists of
+  `astro.config.mjs` (Astro's `i18n` and the sitemap's alternates) and `languages` in
+  `scripts/sync-legal.mjs`. Italian missed the config and the redirect at first (2026-12-28).
 - Routes are `/{lang}/` and `/{lang}/{page}/`; `path()` in `src/i18n/index.ts` builds them, and
   `Base.astro` writes canonical and `hreflang` from the same helper.
 - `src/site.ts` is the only place for facts that change: `contactEmail` (empty means the support
@@ -47,7 +50,7 @@ Marketing site and legal pages of Palabi (`https://palabi.app`). Static Astro 5,
   `../palabi-app-starter/palabi/tool/CLAUDE.md`), never drawn by hand and never edited here.
 - `src/screens.ts` finds them with `import.meta.glob`; a missing file fails the build. Astro
   converts them to WebP in three widths (`Phone.astro`), so commit the PNGs, not the output.
-- After a visible change in the app, regenerate all three languages, look at every image, and
+- After a visible change in the app, regenerate all four languages, look at every image, and
   rebuild. The English set shows Spanish learning (no shipped Spanish-for-English deck yet), the
   Ukrainian set English for Ukrainians, the Spanish set English for Spanish speakers.
 
@@ -55,7 +58,8 @@ Marketing site and legal pages of Palabi (`https://palabi.app`). Static Astro 5,
 
 The texts are written in the app repository, `docs/legal/` (English master, Ukrainian, Spanish);
 `docs/legal/CLAUDE.md` holds the facts filled in and the open points. Published 2026-12-07 in all
-three languages, without a lawyer's review.
+three languages, without a lawyer's review; Italian added on 2026-12-28 (`sync-legal` knows it,
+the new files were set to `draft: false` by hand, as the script starts new ones as drafts).
 
 - `npm run sync-legal` copies them into `src/content/legal/{lang}/{privacy,terms}.md`: it drops
   the first heading and the blockquote below it, writes `title` and `draft` into the frontmatter
