@@ -49,7 +49,7 @@ Our server runs in a data centre of netcup GmbH in Nuremberg, Germany.
 | The words and phrases you ask an AI card or example for, the language pair, and when you asked | To make cards and apply daily limits | Until you delete all data in the app |
 | The sentence a word came from, sent with an AI card request (only with your AI consent) | To pick the right meaning of the word | Kept in our shared card cache for up to 90 days, then deleted; it is not linked to your device |
 | Picture keywords for a word (a few English words, e.g. "park bench") | To find a picture | Kept with the picture; not linked to you |
-| Word reports ("Something wrong with this word?"): the word, the language pair, the reason and your optional comment | To fix our word lists | Until you delete all data in the app |
+| Word reports ("Report a mistake in this word"): the word, the language pair, the reason and your optional comment | To fix our word lists | Until you delete all data in the app |
 | Messages you send to the developer, with the app version and interface language | To answer and improve the app | Until you delete all data in the app |
 | The calendar dates on which the app was opened, and nothing about what you did | To count how many people come back | Until you delete all data in the app; not collected when "Error reports" is off |
 | Technical logs: IP address, time, the address requested and the words in it (not your sentences, comments, messages or purchase identifiers) | Security, abuse prevention, troubleshooting | A short time; overwritten automatically as the log files rotate |
